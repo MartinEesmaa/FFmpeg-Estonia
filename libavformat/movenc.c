@@ -9363,7 +9363,7 @@ static int mov_init(AVFormatContext *s)
             st->codecpar->codec_id == AV_CODEC_ID_MP3 &&
             ff_toupper4(st->codecpar->codec_tag) == MKTAG('.', 'M', 'P', '3'))
             st->codecpar->codec_tag = MKTAG('m', 'p', '4', 'a');
-        if (!track->tag)
+        if (!track->tag) {
             track->tag  = mov_find_codec_tag(s, track);
         }
         if (!track->tag) {
