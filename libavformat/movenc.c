@@ -1406,6 +1406,7 @@ static int get_samples_per_packet(MOVTrack *track)
     }
     return first_duration;
 }
+
 static int mov_write_btrt_tag(AVIOContext *pb, MOVTrack *track)
 {
     int64_t pos = avio_tell(pb);
@@ -1702,7 +1703,7 @@ static int mov_write_audio_tag(AVFormatContext *s, AVIOContext *pb, MOVMuxContex
 
     if (track->mode == MODE_MP4)
         track->entry_version = version;
-    
+
     ret = update_size(pb, pos);
     return ret;
 }
@@ -4750,6 +4751,7 @@ static int mov_write_trak_tag(AVFormatContext *s, AVIOContext *pb, MOVMuxContext
     int chunk_backup = track->chunkCount;
     long sample_count_backup = track->sample_count;
     int ret;
+
     /* If we want to have an empty moov, but some samples already have been
      * buffered (delay_moov), pretend that no samples have been written yet. */
     if (mov->flags & FF_MOV_FLAG_EMPTY_MOOV)
@@ -9356,10 +9358,14 @@ static int mov_init(AVFormatContext *s)
         if (track->language < 0)
             track->language = 32767;  // Unspecified Macintosh language code
         track->mode = mov->mode;
+        if (track->mode == MODE_MP4 &&
+            s->strict_std_compliance >= FF_COMPLIANCE_STRICT &&
+            st->codecpar->codec_id == AV_CODEC_ID_MP3 &&
+            ff_toupper4(st->codecpar->codec_tag) == MKTAG('.', 'M', 'P', '3'))
+            st->codecpar->codec_tag = MKTAG('m', 'p', '4', 'a');
         if (!track->tag)
             track->tag  = mov_find_codec_tag(s, track);
         }
-
         if (!track->tag) {
             av_log(s, AV_LOG_ERROR, "Could not find tag for codec %s in stream #%d, "
                    "codec not currently supported in container\n",
