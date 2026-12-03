@@ -43,6 +43,7 @@ OBJS = ac3_parser.o                                                     \
        d3d11va.o                                                        \
        decode.o                                                         \
        dirac.o                                                          \
+       dts_gen.o                                                        \
        dv_profile.o                                                     \
        encode.o                                                         \
        exif.o                                                           \
@@ -1155,6 +1156,7 @@ SHLIBOBJS-$(CONFIG_PHM_ENCODER)        += float2half.o
 
 # General libavformat dependencies
 OBJS-$(CONFIG_FITS_DEMUXER)            += fits.o
+OBJS-$(CONFIG_MOV_DEMUXER)             += dca.o dca_sample_rate_tab.o
 OBJS-$(CONFIG_TAK_DEMUXER)             += tak.o
 
 # libavformat dependencies for static builds
@@ -1410,6 +1412,7 @@ TESTPROGS = avcodec                                                     \
             bitstream_be                                                \
             bitstream_le                                                \
             codec_desc                                                  \
+            dts_gen                                                     \
             htmlsubtitles                                               \
             jpeg2000dwt                                                 \
             mathops                                                    \
